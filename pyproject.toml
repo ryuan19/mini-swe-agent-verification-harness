@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-swe-agent-verification-harness"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "mini-swe-agent @ git+https://github.com/SWE-agent/mini-swe-agent.git@04d809ceab9df28f9adaed044884180159172930",
+]
+
+[project.scripts]
+verify-harness = "harness.cli:main"
+
+[tool.setuptools]
+packages = ["harness"]
