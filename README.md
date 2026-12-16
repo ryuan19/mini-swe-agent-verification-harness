@@ -152,3 +152,26 @@ available for other commands. The version check handles intervening writes
 between sequential actions and assumes no concurrent writer during the edit.
 The scripted pair demonstrates the mechanism and does not estimate a model's
 coding improvement.
+
+## Give the agent one chance to repair a failed draft
+
+```sh
+python examples/repair_demo.py runs/repair-demo
+```
+
+The fourth model call submits a patch that passes the same held-out suite that
+rejected the first draft. The first submission, candidate patch, development
+verdict, and final trajectory are saved. The replay bundles let you inspect
+both grades without invoking a model.
+
+Use `--engine custom --development-suite PATH` to enable the policy on a normal
+run. When the agent first submits, the harness snapshots the patch and runs the
+development suite in a fresh container. A failed check adds at most 4,000 bytes
+of its output to the conversation and offers one revision within the existing
+model-call and elapsed-time budgets. Successful checks, verifier errors, and
+exhausted budgets do not trigger a retry. The final grader stays separate and
+runs via `verify-harness verify`. Choose its suite separately and keep it out of
+the agent workspace.
+
+The demo uses scripted model responses to prove the control flow and artifact
+contract. The two grades illustrate a repair on one fixture.

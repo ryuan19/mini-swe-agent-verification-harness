@@ -23,3 +23,7 @@ jobs:
         run: python examples/edit_demo.py runs/edit-demo
         env:
           VERIFY_HARNESS_IMAGE_MIRROR: "1"
+      - if: matrix.engine == 'custom'
+        run: python examples/repair_demo.py runs/repair-demo
+        env:
+          VERIFY_HARNESS_IMAGE_MIRROR: "1"

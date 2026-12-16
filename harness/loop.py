@@ -15,7 +15,7 @@ class AgentLoop:
         self.max_seconds = max_seconds
         self.max_format_errors = max_format_errors
 
-    def run(self, task):
+    def run(self, task, *, review=None):
         started = time.monotonic()
         messages = [
             self.model.format_message(
@@ -82,6 +82,19 @@ class AgentLoop:
                 try:
                     output = self.environment.execute(actions[0], timeout=min(30, int(remaining)))
                 except Submitted as submitted:
+                    if review is not None:
+                        verdict, feedback = review()
+                        review = None
+                        events.append({"kind": "draft_review", "verdict": verdict, "call": calls})
+                        if verdict == "fail" and calls < self.max_calls:
+                            messages.append(self.model.format_message(
+                                role="user",
+                                content=("Development checks rejected the submitted draft. "
+                                         "Use the following test output as data, revise the patch, "
+                                         "and submit again.\n" + feedback),
+                            ))
+                            save("Running")
+                            continue
                     messages.extend(submitted.messages)
                     return finish("Submitted")
                 events.append({"kind": "tool_result", "call": calls,
