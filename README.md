@@ -98,3 +98,30 @@ without submission.
 Repeated live runs omit the duplicate cart discount prompt. The scripted demo
 keeps the regression variant to exercise the grader. See
 [evaluation results](examples/RESULTS.md) for the sample sizes and commands.
+
+## Version-checked edits
+
+Inspired by [Can Bölük’s oh-my-pi edit-tool experiment](https://x.com/_can1357/status/2021828033640911196),
+this harness offers a line editor that checks the SHA-256 of the file read by
+the agent. The version covers the whole file. An intervening change causes the
+edit to fail, and the agent can read again and retry with current line numbers.
+
+```sh
+python examples/edit_demo.py runs/edit-demo
+```
+
+| Scripted strategy | Independent tests | Intervening line |
+| --- | --- | --- |
+| Edit using the old line number | Pass | Overwritten |
+| Reject the stale edit, read again, and retry | Pass | Preserved |
+
+Both edited files pass the Python tests because the overwritten line is a
+comment. The demo checks the diff and the stale-edit message as separate
+assertions. Each run saves a trajectory, patch, and verification report.
+
+For a live run, pass `--guarded-edits` alongside `--model`. The harness offers
+the editor through the existing bash tool. The normal bash interface remains
+available for other commands. The version check handles intervening writes
+between sequential actions and assumes no concurrent writer during the edit.
+The scripted pair demonstrates the mechanism and does not estimate a model's
+coding improvement.

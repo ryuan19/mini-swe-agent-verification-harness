@@ -16,3 +16,6 @@ jobs:
       - run: python examples/evaluate.py runs/ci --trials 2
         env:
           VERIFY_HARNESS_IMAGE_MIRROR: "1"
+      - run: python examples/edit_demo.py runs/edit-demo
+        env:
+          VERIFY_HARNESS_IMAGE_MIRROR: "1"

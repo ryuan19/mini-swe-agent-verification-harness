@@ -8,6 +8,7 @@ from minisweagent.config import builtin_config_dir, get_config_from_spec
 from minisweagent.models import get_model
 from minisweagent.models.test_models import DeterministicModel, make_output
 
+from harness import edit
 from harness.docker import IMAGE, PLATFORM, workspace
 
 SUBMIT = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
@@ -21,12 +22,13 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
-def record(repo: Path, task: Path, output: Path, model_name: str | None):
+def record(repo: Path, task: Path, output: Path, model_name: str | None, *, guarded_edits=False):
     spec = json.loads(task.read_text(encoding="utf-8"))
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     manifest = {"schema_version": 1, "task": spec["id"], "model": model_name or "scripted",
                 "image": IMAGE, "platform": PLATFORM, "agent_status": "Error"}
+    manifest["guarded_edits"] = guarded_edits
     agent = None
     try:
         base = git(repo, "rev-parse", "HEAD").decode().strip()
@@ -46,6 +48,14 @@ def record(repo: Path, task: Path, output: Path, model_name: str | None):
                 make_output("Submit", [{"command": SUBMIT}], cost=0),
             ])
         with workspace(snapshot) as container:
+            prompt = spec["prompt"]
+            if guarded_edits:
+                container.command("tee", "/opt/guarded_edit.py", data=Path(edit.__file__).read_bytes())
+                prompt += (
+                    "\nFor line replacements, use python /opt/guarded_edit.py read PATH, then "
+                    "python /opt/guarded_edit.py replace PATH VERSION FIRST LAST REPLACEMENT. "
+                    "Quote the replacement for bash. On a stale snapshot, read again before editing."
+                )
             container.command("git", "init", "-q")
             container.command("git", "add", "-f", ".")
             container.command("git", "-c", "user.name=Harness", "-c", "user.email=harness@localhost",
@@ -57,7 +67,7 @@ def record(repo: Path, task: Path, output: Path, model_name: str | None):
                 output_path=output / "trajectory.json",
             )
             try:
-                manifest["agent_status"] = agent.run(spec["prompt"])["exit_status"]
+                manifest["agent_status"] = agent.run(prompt)["exit_status"]
             finally:
                 container.command("git", "add", "-A", ".")
                 patch = container.command("git", "diff", "--cached", "--binary", "--no-ext-diff",
