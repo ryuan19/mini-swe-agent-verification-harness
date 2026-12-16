@@ -45,3 +45,23 @@ verify-harness verify runs/cart-discount
 `report.md` shows the agent status, independent verdict, first failing unittest
 when available, and reproduction command. Run bundles contain source code,
 patches and trajectories. Use run bundles and suites from sources you trust.
+
+## Run the six-fixture demo
+
+```sh
+python examples/evaluate.py runs/scripted
+```
+
+This runs three cart cases and three scheduling cases. The evaluator scores the
+same saved patch against the agent's terminal status and independent tests.
+`Submitted` is mini-swe-agent's completion signal. The verifier checks whether
+the patch actually meets the fixture's assertions.
+
+In `cart-regression`, the scripted agent fixes discount rounding and changes the
+free-shipping threshold from 50 to 80. The discount and subtotal checks pass.
+`test_shipping` fails because a cart above 50 now incurs a charge. Replay the
+saved candidate with `verify-harness verify runs/scripted/cart-regression`.
+
+See [evaluation results](examples/RESULTS.md) for observed outcomes and the
+live evaluation command. These small fixtures demonstrate the harness behavior.
+They do not estimate performance on real-world software engineering tasks.

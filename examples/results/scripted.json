@@ -1,0 +1,47 @@
+{
+  "model": "scripted",
+  "runs": [
+    {
+      "task": "cart-discount",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.762
+    },
+    {
+      "task": "cart-regression",
+      "agent_status": "Submitted",
+      "verdict": "fail",
+      "check_exit_code": 1,
+      "verify_seconds": 0.709
+    },
+    {
+      "task": "cart-shipping",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.731
+    },
+    {
+      "task": "schedule-duration",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.685
+    },
+    {
+      "task": "schedule-order",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.752
+    },
+    {
+      "task": "schedule-overlap",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.739
+    }
+  ]
+}

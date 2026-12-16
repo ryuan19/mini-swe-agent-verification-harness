@@ -32,7 +32,7 @@ def evaluate(output, model, jobs):
     submitted = sum(row["agent_status"] == "Submitted" for row in rows)
     passed = sum(row["verdict"] == "pass" for row in rows)
     disagreements = sum((row["agent_status"] == "Submitted") != (row["verdict"] == "pass") for row in rows)
-    print(f"\n{submitted}/{len(rows)} submitted, {passed}/{len(rows)} verified, {disagreements} disagreements.")
+    print(f"\nSubmitted: {submitted}/{len(rows)}. Verified: {passed}/{len(rows)}. Disagreements: {disagreements}.")
     if not model:
         assert len(rows) == 6
         for row in rows:
