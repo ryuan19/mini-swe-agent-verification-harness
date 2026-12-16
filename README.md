@@ -32,3 +32,16 @@ The verifier starts a fresh container, restores the archived base, applies the
 patch, and writes `verdict.json` and `verify.log`. Exit code `0` means pass, `1`
 means checks failed, and `2` indicates a missing patch, patch error, timeout, or
 infrastructure error.
+
+The first verification copies the suite to `suite.py` and records SHA-256 hashes
+of the suite, base and candidate patch. The bytes of the suite identify the
+exact version used. Copy the run directory and replay with the same version of
+the harness and Docker. Replay verifies the hashes and invokes no model.
+
+```sh
+verify-harness verify runs/cart-discount
+```
+
+`report.md` shows the agent status, independent verdict, first failing unittest
+when available, and reproduction command. Run bundles contain source code,
+patches and trajectories. Use run bundles and suites from sources you trust.
