@@ -14,6 +14,8 @@ def main():
     run.add_argument("output", type=Path)
     run.add_argument("--model", help="LiteLLM model name. Omit for a scripted run.")
     run.add_argument("--guarded-edits", action="store_true", help="Offer version-checked line edits")
+    run.add_argument("--engine", choices=("upstream", "custom"), default="upstream")
+    run.add_argument("--max-calls", type=int, default=15)
     check = commands.add_parser("verify", help="Check a recorded candidate patch")
     check.add_argument("output", type=Path)
     check.add_argument("suite", type=Path, nargs="?")
@@ -25,6 +27,9 @@ def main():
             parser.exit(2, f"verify-harness: {error}\n")
         print(f"{result['verdict']} ({args.output / 'verdict.json'})")
         return 0 if result["verdict"] == "pass" else 1 if result["verdict"] == "fail" else 2
-    result = record(args.repo, args.task, args.output, args.model, guarded_edits=args.guarded_edits)
+    if args.max_calls < 1:
+        parser.error("--max-calls must be positive")
+    result = record(args.repo, args.task, args.output, args.model,
+                    guarded_edits=args.guarded_edits, engine=args.engine, max_calls=args.max_calls)
     print(f"{result['agent_status']} ({args.output / 'run.json'})")
     return int(result["agent_status"] != "Submitted")
