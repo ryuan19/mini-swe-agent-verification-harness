@@ -21,3 +21,14 @@ container without host directory mounts or forwarded credentials.
 `base.tar` contains the Git snapshot, `trajectory.json` stores the upstream
 trajectory, and `candidate.patch` contains the proposed Git diff. A run can fail
 before producing some artifacts. Use a new output path for each run.
+
+Verify with a trusted Python check suite kept outside the agent workspace.
+
+```sh
+verify-harness verify runs/cart-discount examples/checks/cart-discount.py
+```
+
+The verifier starts a fresh container, restores the archived base, applies the
+patch, and writes `verdict.json` and `verify.log`. Exit code `0` means pass, `1`
+means checks failed, and `2` indicates a missing patch, patch error, timeout, or
+infrastructure error.
