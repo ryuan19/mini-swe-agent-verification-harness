@@ -16,6 +16,7 @@ def main():
     run.add_argument("--guarded-edits", action="store_true", help="Offer version-checked line edits")
     run.add_argument("--engine", choices=("upstream", "custom"), default="upstream")
     run.add_argument("--max-calls", type=int, default=15)
+    run.add_argument("--development-suite", type=Path, help="Allow one revision after development checks fail")
     check = commands.add_parser("verify", help="Check a recorded candidate patch")
     check.add_argument("output", type=Path)
     check.add_argument("suite", type=Path, nargs="?")
@@ -29,7 +30,10 @@ def main():
         return 0 if result["verdict"] == "pass" else 1 if result["verdict"] == "fail" else 2
     if args.max_calls < 1:
         parser.error("--max-calls must be positive")
+    if args.development_suite is not None and args.engine != "custom":
+        parser.error("--development-suite requires --engine custom")
     result = record(args.repo, args.task, args.output, args.model,
-                    guarded_edits=args.guarded_edits, engine=args.engine, max_calls=args.max_calls)
+                    guarded_edits=args.guarded_edits, engine=args.engine, max_calls=args.max_calls,
+                    development_suite=args.development_suite)
     print(f"{result['agent_status']} ({args.output / 'run.json'})")
     return int(result["agent_status"] != "Submitted")
