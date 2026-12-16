@@ -1,4 +1,4 @@
-# mini-swe-agent Verification Harness
+# mini-swe-agent + verification Harness
 
 Record a coding-agent patch and check it in a separate workspace. The harness
 uses the upstream mini-swe-agent loop pinned in `pyproject.toml`.
