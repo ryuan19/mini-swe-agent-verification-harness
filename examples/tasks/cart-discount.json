@@ -1,0 +1,6 @@
+{
+  "id": "cart-discount",
+  "source": "examples/baselines/cart",
+  "prompt": "Fix discounted_total in cart.py so percentage discounts between 0 and 100 are applied. Preserve subtotal and shipping behavior.",
+  "script": "python -c \"from pathlib import Path; p = Path('cart.py'); p.write_text(p.read_text().replace('percent // 100', 'percent / 100'))\""
+}
