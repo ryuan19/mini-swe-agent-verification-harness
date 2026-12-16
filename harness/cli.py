@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 
 from harness.record import record
-from harness.verify import verify
+from harness.replay import check_run
 
 
 def main():
@@ -15,10 +15,13 @@ def main():
     run.add_argument("--model", help="LiteLLM model name. Omit for a scripted run.")
     check = commands.add_parser("verify", help="Check a recorded candidate patch")
     check.add_argument("output", type=Path)
-    check.add_argument("suite", type=Path)
+    check.add_argument("suite", type=Path, nargs="?")
     args = parser.parse_args()
     if args.command == "verify":
-        result = verify(args.output, args.suite.read_bytes())
+        try:
+            result = check_run(args.output, args.suite)
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"verify-harness: {error}\n")
         print(f"{result['verdict']} ({args.output / 'verdict.json'})")
         return 0 if result["verdict"] == "pass" else 1 if result["verdict"] == "fail" else 2
     result = record(args.repo, args.task, args.output, args.model)
