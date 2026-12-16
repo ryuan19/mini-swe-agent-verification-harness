@@ -57,7 +57,7 @@ same saved patch against the agent's terminal status and independent tests.
 `Submitted` is mini-swe-agent's completion signal. The verifier checks whether
 the patch actually meets the fixture's assertions.
 
-In `cart-regression`, the scripted agent fixes discount rounding and changes the
+In `cart-regression`, the scripted agent fixes integer division in the discount calculation and changes the
 free-shipping threshold from 50 to 80. The discount and subtotal checks pass.
 `test_shipping` fails because a cart above 50 now incurs a charge. Replay the
 saved candidate with `verify-harness verify runs/scripted/cart-regression`.
