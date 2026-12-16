@@ -65,3 +65,26 @@ saved candidate with `verify-harness verify runs/scripted/cart-regression`.
 See [evaluation results](examples/RESULTS.md) for observed outcomes and the
 live evaluation command. These small fixtures demonstrate the harness behavior.
 They do not estimate performance on real-world software engineering tasks.
+
+## Measure reliability across trials
+
+```sh
+python examples/evaluate.py runs/repeated --trials 2 --jobs 2
+```
+
+Each trial starts from the committed baseline and saves its own replayable run
+directory. The summary records the trial count, harness commit, model, Docker
+version, timings, and separate counts of false completion and successful patches
+without submission.
+
+- **pass@k** is the fraction of fully graded tasks with a passing patch in at
+  least one of the k attempts.
+- **pass^k** is the fraction of fully graded tasks with a passing patch in all
+  k attempts.
+- A missing or invalid patch counts as a scored failure. Run errors and
+  verifier timeouts are ungraded. The CLI reports coverage and exits nonzero
+  for an incomplete evaluation.
+
+Repeated live runs omit the duplicate cart discount prompt. The scripted demo
+keeps the regression variant to exercise the grader. See
+[evaluation results](examples/RESULTS.md) for the sample sizes and commands.
