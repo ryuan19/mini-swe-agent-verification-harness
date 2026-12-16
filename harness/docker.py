@@ -1,3 +1,4 @@
+import os
 import subprocess
 from contextlib import contextmanager
 from uuid import uuid4
@@ -6,6 +7,7 @@ from minisweagent.environments.docker import DockerEnvironment
 
 IMAGE = "docker.io/library/python@sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba"
 PLATFORM = "linux/amd64"
+MIRROR = "public.ecr.aws/docker/library/python@" + IMAGE.split("@", 1)[1]
 
 
 class Container(DockerEnvironment):
@@ -36,7 +38,8 @@ class Container(DockerEnvironment):
 def workspace(snapshot, image=IMAGE):
     container = Container.__new__(Container)
     try:
-        container.__init__(image=image, cwd="/workspace", executable="docker")
+        launch_image = MIRROR if image == IMAGE and os.getenv("VERIFY_HARNESS_IMAGE_MIRROR") == "1" else image
+        container.__init__(image=launch_image, cwd="/workspace", executable="docker")
         container.command("tar", "-xf", "-", data=snapshot)
         yield container
     finally:

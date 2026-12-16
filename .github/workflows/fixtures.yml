@@ -12,4 +12,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e .
-      - run: python examples/evaluate.py runs/ci
+      - run: python -m unittest discover -s tests
+      - run: python examples/evaluate.py runs/ci --trials 2
+        env:
+          VERIFY_HARNESS_IMAGE_MIRROR: "1"

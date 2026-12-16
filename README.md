@@ -3,6 +3,16 @@
 Record a coding-agent patch and check it in a separate workspace. The harness
 uses the upstream mini-swe-agent loop pinned in `pyproject.toml`.
 
+The agent can submit a patch that fails tests, and it can leave a valid patch
+behind when it reaches its limits. Each run captures both signals so the
+evaluation can measure the difference.
+
+```text
+Task + committed source  ->  mini-swe-agent  ->  patch + trajectory
+Committed source + patch ->  fresh verifier  ->  test verdict + replay bundle
+Trials + verdicts        ->  evaluator       ->  any-pass and all-pass rates
+```
+
 Requires Python 3.11+, Git, and Docker with Linux amd64 support.
 
 ```sh
@@ -65,3 +75,26 @@ saved candidate with `verify-harness verify runs/scripted/cart-regression`.
 See [evaluation results](examples/RESULTS.md) for observed outcomes and the
 live evaluation command. These small fixtures demonstrate the harness behavior.
 They do not estimate performance on real-world software engineering tasks.
+
+## Measure reliability across trials
+
+```sh
+python examples/evaluate.py runs/repeated --trials 2 --jobs 2
+```
+
+Each trial starts from the committed baseline and saves its own replayable run
+directory. The summary records the trial count, harness commit, model, Docker
+version, timings, and separate counts of false completion and successful patches
+without submission.
+
+- **pass@k** is the fraction of fully graded tasks with a passing patch in at
+  least one of the k attempts.
+- **pass^k** is the fraction of fully graded tasks with a passing patch in all
+  k attempts.
+- A missing or invalid patch counts as a scored failure. Run errors and
+  verifier timeouts are ungraded. The CLI reports coverage and exits nonzero
+  for an incomplete evaluation.
+
+Repeated live runs omit the duplicate cart discount prompt. The scripted demo
+keeps the regression variant to exercise the grader. See
+[evaluation results](examples/RESULTS.md) for the sample sizes and commands.
