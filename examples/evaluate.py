@@ -12,7 +12,7 @@ from harness.replay import check_run
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def evaluate(output, model, jobs, trials=1):
+def evaluate(output, model, jobs, trials=1, engine="upstream"):
     output.mkdir(parents=True, exist_ok=False)
     tasks = sorted((ROOT / "examples/tasks").glob("*.json"))
 
@@ -28,7 +28,7 @@ def evaluate(output, model, jobs, trials=1):
         bundle = output / relative
         row = {"task": task.stem, "trial": trial, "bundle": relative.as_posix()}
         try:
-            run = record(ROOT, task, bundle, model)
+            run = record(ROOT, task, bundle, model, engine=engine)
         except Exception as error:
             if not model:
                 if isinstance(error, subprocess.CalledProcessError) and error.stderr:
@@ -48,7 +48,7 @@ def evaluate(output, model, jobs, trials=1):
         rows = list(pool.map(assess, cases))
     metrics = summarize(rows)
     write_json(output / "summary.json", {
-        "schema_version": 2, "model": model or "scripted", "trials_per_task": trials,
+        "schema_version": 2, "model": model or "scripted", "engine": engine, "trials_per_task": trials,
         "commit": git(ROOT, "rev-parse", "HEAD").decode().strip(),
         "jobs": jobs, "docker_server": server, "metrics": metrics, "runs": rows,
     })
@@ -90,5 +90,6 @@ if __name__ == "__main__":
     parser.add_argument("--model")
     parser.add_argument("--jobs", type=positive, default=1)
     parser.add_argument("--trials", type=positive, default=1)
+    parser.add_argument("--engine", choices=("upstream", "custom"), default="upstream")
     args = parser.parse_args()
-    raise SystemExit(evaluate(args.output, args.model, args.jobs, args.trials))
+    raise SystemExit(evaluate(args.output, args.model, args.jobs, args.trials, args.engine))

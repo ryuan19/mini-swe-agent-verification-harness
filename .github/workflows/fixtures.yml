@@ -4,6 +4,9 @@ permissions:
   contents: read
 jobs:
   verify:
+    strategy:
+      matrix:
+        engine: [upstream, custom]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -13,9 +16,10 @@ jobs:
           python-version: '3.12'
       - run: pip install -e .
       - run: python -m unittest discover -s tests
-      - run: python examples/evaluate.py runs/ci --trials 2
+      - run: python examples/evaluate.py runs/ci --trials 2 --engine ${{ matrix.engine }}
         env:
           VERIFY_HARNESS_IMAGE_MIRROR: "1"
-      - run: python examples/edit_demo.py runs/edit-demo
+      - if: matrix.engine == 'upstream'
+        run: python examples/edit_demo.py runs/edit-demo
         env:
           VERIFY_HARNESS_IMAGE_MIRROR: "1"

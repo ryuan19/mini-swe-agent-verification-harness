@@ -13,6 +13,33 @@ Committed source + patch ->  fresh verifier  ->  test verdict + replay bundle
 Trials + verdicts        ->  evaluator       ->  any-pass and all-pass rates
 ```
 
+## Run the custom agent loop
+
+```sh
+verify-harness run . examples/tasks/cart-discount.json runs/custom --engine custom --guarded-edits
+verify-harness verify runs/custom examples/checks/cart-discount.py
+```
+
+The custom engine owns the cycle in [harness/loop.py](harness/loop.py).
+It builds the initial conversation, calls the model adapter, dispatches a
+single bash action through the Docker adapter, appends the observation, and
+decides when to stop. It checkpoints the transcript and lifecycle events
+before model requests and tool calls and saves the terminal status. Artifacts
+can replay grading after the run. Checkpoints support inspection of interrupted
+runs.
+
+The loop caps model calls, retries malformed responses up to its error budget,
+and checks elapsed time at action boundaries. An in-flight model request uses
+the provider adapter's timeout. mini-swe-agent supplies the existing provider
+and Docker adapters. The upstream engine keeps its original prompt, behavior,
+and trajectory format.
+
+Use `--max-calls 1` to see the custom loop stop after drafting a patch,
+then verify the candidate separately. Run the same deterministic fixtures
+against either engine with `python examples/evaluate.py runs/fixtures --engine custom`
+or `--engine upstream`. The fixture suite tests the execution paths and
+does not compare live coding quality.
+
 Requires Python 3.11+, Git, and Docker with Linux amd64 support.
 
 ```sh

@@ -10,6 +10,7 @@ from minisweagent.models.test_models import DeterministicModel, make_output
 
 from harness import edit
 from harness.docker import IMAGE, PLATFORM, workspace
+from harness.loop import AgentLoop
 
 SUBMIT = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
 
@@ -22,14 +23,15 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
-def record(repo: Path, task: Path, output: Path, model_name: str | None, *, guarded_edits=False):
+def record(repo: Path, task: Path, output: Path, model_name: str | None, *, guarded_edits=False, engine="upstream", max_calls=15):
     spec = json.loads(task.read_text(encoding="utf-8"))
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     manifest = {"schema_version": 1, "task": spec["id"], "model": model_name or "scripted",
                 "image": IMAGE, "platform": PLATFORM, "agent_status": "Error"}
+    manifest["engine"] = engine
+    manifest["max_calls"] = max_calls
     manifest["guarded_edits"] = guarded_edits
-    agent = None
     try:
         base = git(repo, "rev-parse", "HEAD").decode().strip()
         manifest["base_commit"] = base
@@ -61,11 +63,15 @@ def record(repo: Path, task: Path, output: Path, model_name: str | None, *, guar
             container.command("git", "-c", "user.name=Harness", "-c", "user.email=harness@localhost",
                               "commit", "-qm", "Fixture baseline", "--allow-empty")
             baseline = container.command("git", "rev-parse", "HEAD").stdout.decode().strip()
-            agent = DefaultAgent(
-                model, container, **{**config["agent"], "step_limit": 15,
-                                     "wall_time_limit_seconds": 180},
-                output_path=output / "trajectory.json",
-            )
+            trajectory = output / "trajectory.json"
+            if engine == "custom":
+                agent = AgentLoop(model, container, trajectory, max_calls=max_calls)
+            else:
+                agent = DefaultAgent(
+                    model, container, **{**config["agent"], "step_limit": max_calls,
+                                         "wall_time_limit_seconds": 180},
+                    output_path=trajectory,
+                )
             try:
                 manifest["agent_status"] = agent.run(prompt)["exit_status"]
             finally:
