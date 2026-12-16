@@ -1,0 +1,6 @@
+{
+  "id": "schedule-order",
+  "source": "examples/baselines/schedule",
+  "prompt": "Sort intervals in ordered by start, preserving input order for ties.",
+  "script": "python -c 'from pathlib import Path; p = Path('\"'\"'schedule.py'\"'\"'); p.write_text(p.read_text().replace('\"'\"'lambda interval: interval[1]'\"'\"', '\"'\"'lambda interval: interval[0]'\"'\"'))'"
+}

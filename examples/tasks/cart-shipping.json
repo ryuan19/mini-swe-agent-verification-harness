@@ -1,0 +1,6 @@
+{
+  "id": "cart-shipping",
+  "source": "examples/baselines/cart",
+  "prompt": "Make shipping free for totals of exactly 50 as well as above 50.",
+  "script": "python -c 'from pathlib import Path; p = Path('\"'\"'cart.py'\"'\"'); p.write_text(p.read_text().replace('\"'\"'total > 50'\"'\"', '\"'\"'total >= 50'\"'\"'))'"
+}
