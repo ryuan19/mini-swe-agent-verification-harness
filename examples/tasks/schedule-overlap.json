@@ -1,0 +1,6 @@
+{
+  "id": "schedule-overlap",
+  "source": "examples/baselines/schedule",
+  "prompt": "Use half-open intervals in overlaps so touching intervals do not overlap.",
+  "script": "python -c 'from pathlib import Path; p = Path('\"'\"'schedule.py'\"'\"'); p.write_text(p.read_text().replace('\"'\"'<='\"'\"', '\"'\"'<'\"'\"'))'"
+}

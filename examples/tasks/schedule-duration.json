@@ -1,0 +1,6 @@
+{
+  "id": "schedule-duration",
+  "source": "examples/baselines/schedule",
+  "prompt": "Return end minus start in duration.",
+  "script": "python -c 'from pathlib import Path; p = Path('\"'\"'schedule.py'\"'\"'); p.write_text(p.read_text().replace('\"'\"'interval[0] - interval[1]'\"'\"', '\"'\"'interval[1] - interval[0]'\"'\"'))'"
+}

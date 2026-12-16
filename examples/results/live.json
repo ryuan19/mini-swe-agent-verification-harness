@@ -1,0 +1,47 @@
+{
+  "model": "together_ai/Qwen/Qwen3.5-9B",
+  "runs": [
+    {
+      "task": "cart-discount",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.815
+    },
+    {
+      "task": "cart-regression",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.827
+    },
+    {
+      "task": "cart-shipping",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.769
+    },
+    {
+      "task": "schedule-duration",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.181
+    },
+    {
+      "task": "schedule-order",
+      "agent_status": "LimitsExceeded",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.789
+    },
+    {
+      "task": "schedule-overlap",
+      "agent_status": "Submitted",
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.749
+    }
+  ]
+}
