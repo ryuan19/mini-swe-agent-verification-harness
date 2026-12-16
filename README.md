@@ -3,6 +3,16 @@
 Record a coding-agent patch and check it in a separate workspace. The harness
 uses the upstream mini-swe-agent loop pinned in `pyproject.toml`.
 
+The agent can submit a patch that fails tests, and it can leave a valid patch
+behind when it reaches its limits. Each run captures both signals so the
+evaluation can measure the difference.
+
+```text
+Task + committed source  ->  mini-swe-agent  ->  patch + trajectory
+Committed source + patch ->  fresh verifier  ->  test verdict + replay bundle
+Trials + verdicts        ->  evaluator       ->  any-pass and all-pass rates
+```
+
 Requires Python 3.11+, Git, and Docker with Linux amd64 support.
 
 ```sh

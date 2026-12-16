@@ -30,6 +30,10 @@ def evaluate(output, model, jobs, trials=1):
         try:
             run = record(ROOT, task, bundle, model)
         except Exception as error:
+            if not model:
+                if isinstance(error, subprocess.CalledProcessError) and error.stderr:
+                    print(error.stderr.decode(errors="replace"), file=sys.stderr)
+                raise
             print(f"{relative}: {type(error).__name__}", file=sys.stderr)
             return {**row, "agent_status": "Error", "verdict": "run_error",
                     "error_type": type(error).__name__}
