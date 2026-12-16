@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "model": "anthropic/claude-haiku-4-5-20251001",
+  "trials_per_task": 3,
+  "commit": "42e268478718420ceb4582c4369676b193127e9f",
+  "jobs": 3,
+  "docker_server": "27.4.0",
+  "metrics": {
+    "tasks": 5,
+    "fully_graded_tasks": 5,
+    "any_pass_tasks": 5,
+    "all_pass_tasks": 5,
+    "ungraded_trials": 0,
+    "submitted_without_pass": 0,
+    "passed_without_submission": 0
+  },
+  "runs": [
+    {
+      "task": "cart-discount",
+      "trial": 1,
+      "bundle": "cart-discount/trial-01",
+      "agent_status": "Submitted",
+      "agent_seconds": 31.584,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.938
+    },
+    {
+      "task": "cart-discount",
+      "trial": 2,
+      "bundle": "cart-discount/trial-02",
+      "agent_status": "Submitted",
+      "agent_seconds": 25.901,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.972
+    },
+    {
+      "task": "cart-discount",
+      "trial": 3,
+      "bundle": "cart-discount/trial-03",
+      "agent_status": "Submitted",
+      "agent_seconds": 24.578,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.033
+    },
+    {
+      "task": "cart-shipping",
+      "trial": 1,
+      "bundle": "cart-shipping/trial-01",
+      "agent_status": "Submitted",
+      "agent_seconds": 17.023,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.965
+    },
+    {
+      "task": "cart-shipping",
+      "trial": 2,
+      "bundle": "cart-shipping/trial-02",
+      "agent_status": "Submitted",
+      "agent_seconds": 15.719,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.034
+    },
+    {
+      "task": "cart-shipping",
+      "trial": 3,
+      "bundle": "cart-shipping/trial-03",
+      "agent_status": "Submitted",
+      "agent_seconds": 21.573,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.971
+    },
+    {
+      "task": "schedule-duration",
+      "trial": 1,
+      "bundle": "schedule-duration/trial-01",
+      "agent_status": "Submitted",
+      "agent_seconds": 18.214,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.067
+    },
+    {
+      "task": "schedule-duration",
+      "trial": 2,
+      "bundle": "schedule-duration/trial-02",
+      "agent_status": "Submitted",
+      "agent_seconds": 17.308,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.946
+    },
+    {
+      "task": "schedule-duration",
+      "trial": 3,
+      "bundle": "schedule-duration/trial-03",
+      "agent_status": "Submitted",
+      "agent_seconds": 15.883,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.959
+    },
+    {
+      "task": "schedule-order",
+      "trial": 1,
+      "bundle": "schedule-order/trial-01",
+      "agent_status": "Submitted",
+      "agent_seconds": 22.068,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.062
+    },
+    {
+      "task": "schedule-order",
+      "trial": 2,
+      "bundle": "schedule-order/trial-02",
+      "agent_status": "Submitted",
+      "agent_seconds": 27.557,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.009
+    },
+    {
+      "task": "schedule-order",
+      "trial": 3,
+      "bundle": "schedule-order/trial-03",
+      "agent_status": "Submitted",
+      "agent_seconds": 24.411,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.013
+    },
+    {
+      "task": "schedule-overlap",
+      "trial": 1,
+      "bundle": "schedule-overlap/trial-01",
+      "agent_status": "Submitted",
+      "agent_seconds": 23.099,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.015
+    },
+    {
+      "task": "schedule-overlap",
+      "trial": 2,
+      "bundle": "schedule-overlap/trial-02",
+      "agent_status": "Submitted",
+      "agent_seconds": 21.347,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 1.029
+    },
+    {
+      "task": "schedule-overlap",
+      "trial": 3,
+      "bundle": "schedule-overlap/trial-03",
+      "agent_status": "Submitted",
+      "agent_seconds": 20.149,
+      "verdict": "pass",
+      "check_exit_code": 0,
+      "verify_seconds": 0.946
+    }
+  ]
+}
